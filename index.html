@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehat Sathi — Your Health Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --leaf:#1F7A5C;
+    --leaf-deep:#145940;
+    --sky:#8FD9C4;
+    --coral:#F2885B;
+    --cream:#FBF8F2;
+    --ink:#1E2A28;
+    --line:rgba(31,122,92,0.16);
+    --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+  }
+  h1,h2,h3,.brand{font-family:'Poppins',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* Header */
+  header{
+    background:var(--leaf);
+    color:#fff;
+    padding:18px 5%;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;
+    position:sticky;top:0;z-index:50;
+    border-bottom:3px solid var(--coral);
+  }
+  .brand{font-size:1.6rem;font-weight:700;display:flex;align-items:center;gap:10px;}
+  .brand .pulse-dot{
+    width:14px;height:14px;border-radius:50%;background:var(--sky);
+    box-shadow:0 0 0 4px rgba(143,217,196,0.25);
+    animation:beat 1.6s ease-in-out infinite;
+  }
+  @keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+  nav{display:flex;gap:22px;flex-wrap:wrap;}
+  nav a{color:#fff;text-decoration:none;font-size:0.92rem;font-weight:500;opacity:0.9;border-bottom:2px solid transparent;padding-bottom:4px;transition:.2s;}
+  nav a:hover, nav a:focus{opacity:1;border-bottom-color:var(--coral);}
+
+  /* Hero */
+  .hero{
+    padding:70px 5% 50px;
+    display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;
+    background:linear-gradient(180deg, rgba(143,217,196,0.18), transparent);
+  }
+  .hero-text{max-width:620px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;color:var(--leaf-deep);
+    background:rgba(143,217,196,0.35);display:inline-block;
+    padding:4px 10px;border-radius:5px;font-size:0.78rem;letter-spacing:1px;margin-bottom:14px;
+  }
+  .hero h1{font-size:2.9rem;line-height:1.15;margin-bottom:16px;color:var(--leaf-deep);}
+  .hero h1 span{color:var(--coral);}
+  .hero p{font-size:1.05rem;line-height:1.6;color:#43544f;margin-bottom:26px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:0.94rem;
+    padding:13px 26px;border-radius:999px;border:2px solid var(--leaf);
+    cursor:pointer;transition:.2s;text-decoration:none;display:inline-block;
+  }
+  .btn-primary{background:var(--leaf);color:#fff;}
+  .btn-primary:hover{background:var(--leaf-deep);}
+  .btn-ghost{background:transparent;color:var(--leaf);}
+  .btn-ghost:hover{background:var(--leaf);color:#fff;}
+
+  .hero-graphic{width:300px;flex-shrink:0;}
+  .hero-graphic svg{width:100%;height:auto;}
+  .pulse-line{stroke-dasharray:6 4;animation:dash 2.5s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-40;}}
+
+  /* Section shell */
+  section.module{padding:50px 5%;border-top:1px solid var(--line);}
+  .module-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap;}
+  .module-head .tag{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--leaf-deep);
+    background:var(--sky);padding:3px 9px;border-radius:5px;font-weight:600;
+  }
+  .module-head h2{font-size:1.8rem;color:var(--leaf-deep);}
+  .module-sub{color:#5a6e69;max-width:640px;margin:8px 0 24px;font-size:0.96rem;}
+
+  /* Symptom checker */
+  .symptom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:20px;}
+  .symptom-chip{
+    font-family:'Poppins',sans-serif;font-size:0.88rem;font-weight:500;
+    padding:10px 14px;border:2px solid var(--line);border-radius:999px;
+    background:#fff;cursor:pointer;transition:.15s;text-align:center;
+  }
+  .symptom-chip.selected{background:var(--leaf);color:#fff;border-color:var(--leaf);}
+  .symptom-chip:hover{border-color:var(--leaf);}
+  .checker-result{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;max-width:680px;min-height:60px;
+  }
+  .checker-result h3{color:var(--leaf-deep);font-size:1.05rem;margin-bottom:8px;}
+  .checker-result p{font-size:0.92rem;line-height:1.6;color:#43544f;margin-bottom:6px;}
+  .checker-result .care-level{
+    display:inline-block;padding:4px 12px;border-radius:999px;font-size:0.8rem;font-weight:600;
+    font-family:'JetBrains Mono',monospace;margin-bottom:10px;
+  }
+  .care-self{background:rgba(31,122,92,0.15);color:var(--leaf-deep);}
+  .care-doctor{background:rgba(242,136,91,0.18);color:#b85a30;}
+  .care-emergency{background:#FBDADA;color:#B23A3A;}
+  .checker-empty{color:#7a8e89;font-size:0.92rem;}
+  .disclaimer{
+    font-size:0.8rem;color:#8a9b96;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px;
+  }
+
+  /* BMI */
+  .bmi-box{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:520px;
+  }
+  .bmi-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+  .bmi-field{flex:1;min-width:140px;}
+  .bmi-field label{display:block;font-size:0.85rem;font-weight:600;color:var(--leaf-deep);margin-bottom:6px;}
+  .bmi-field input{
+    width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:8px;
+    font-family:'Inter',sans-serif;font-size:0.95rem;background:var(--cream);
+  }
+  .bmi-field input:focus{border-color:var(--leaf);outline:none;}
+  .bmi-result{
+    margin-top:6px;padding:16px;border-radius:8px;background:var(--cream);
+    display:none;
+  }
+  .bmi-result.show{display:block;}
+  .bmi-result .bmi-value{font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;color:var(--leaf-deep);}
+  .bmi-result .bmi-cat{font-weight:600;margin-top:4px;}
+  .bmi-result .bmi-tip{font-size:0.88rem;color:#5a6e69;margin-top:8px;}
+  .cat-under{color:#3A7BB2;}
+  .cat-normal{color:var(--leaf-deep);}
+  .cat-over{color:#B8862F;}
+  .cat-obese{color:#B23A3A;}
+
+  /* First Aid */
+  .accordion{display:flex;flex-direction:column;gap:10px;}
+  .acc-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .acc-head{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:15px 18px;display:flex;justify-content:space-between;align-items:center;
+    font-family:'Poppins',sans-serif;font-weight:600;color:var(--leaf-deep);font-size:0.98rem;
+  }
+  .acc-head:hover{background:rgba(143,217,196,0.12);}
+  .acc-head .arrow{transition:transform .2s;color:var(--coral);font-size:1.1rem;}
+  .acc-item.open .arrow{transform:rotate(45deg);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .25s ease;padding:0 18px;}
+  .acc-item.open .acc-body{padding:0 18px 18px;}
+  .acc-body p, .acc-body li{font-size:0.92rem;line-height:1.65;color:#43544f;}
+  .acc-body ul{margin-left:18px;margin-top:8px;}
+  .acc-body .warn{
+    margin-top:10px;padding:10px 12px;background:#FBDADA;color:#B23A3A;
+    border-radius:8px;font-size:0.85rem;font-weight:600;
+  }
+
+  /* Tips library */
+  .tips-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+  .tip-tab{
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;
+    padding:8px 16px;border:2px solid var(--leaf);border-radius:999px;
+    background:transparent;color:var(--leaf);cursor:pointer;transition:.18s;
+  }
+  .tip-tab.active{background:var(--leaf);color:#fff;}
+  .tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+  .tip-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;}
+  .tip-card .tip-icon{font-size:1.5rem;margin-bottom:8px;}
+  .tip-card h4{color:var(--leaf-deep);font-size:1rem;margin-bottom:6px;}
+  .tip-card p{font-size:0.88rem;color:#5a6e69;line-height:1.55;}
+
+  /* Medicine reminder */
+  .reminder-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;max-width:680px;}
+  .reminder-form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .reminder-form input{
+    padding:10px 14px;border:2px solid var(--line);border-radius:8px;
+    font-family:'Inter',sans-serif;font-size:0.92rem;background:var(--cream);flex:1;min-width:140px;
+  }
+  .reminder-form input:focus{border-color:var(--leaf);outline:none;}
+  .reminder-list{display:flex;flex-direction:column;gap:10px;}
+  .reminder-item{
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--cream);border-radius:8px;padding:12px 16px;flex-wrap:wrap;gap:8px;
+  }
+  .reminder-item .r-info strong{color:var(--leaf-deep);font-family:'Poppins',sans-serif;}
+  .reminder-item .r-info span{display:block;font-size:0.82rem;color:#7a8e89;font-family:'JetBrains Mono',monospace;}
+  .reminder-item button{
+    background:none;border:1px solid #e0a0a0;color:#B23A3A;border-radius:6px;
+    padding:6px 12px;font-size:0.8rem;cursor:pointer;font-weight:600;
+  }
+  .reminder-item button:hover{background:#FBDADA;}
+  .reminder-empty{color:#8a9b96;font-size:0.9rem;}
+
+  footer{padding:30px 5%;text-align:center;color:#8a9b96;font-size:0.85rem;border-top:1px solid var(--line);}
+  footer span{color:var(--leaf);font-weight:600;}
+
+  @media(max-width:720px){
+    .hero h1{font-size:2.1rem;}
+    .hero-graphic{display:none;}
+  }
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="pulse-dot"></span>Sehat Sathi</div>
+  <nav>
+    <a href="#checker">Symptom Checker</a>
+    <a href="#bmi">BMI Calculator</a>
+    <a href="#firstaid">First Aid</a>
+    <a href="#tips">Health Tips</a>
+    <a href="#reminders">Medicine Reminder</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">// your everyday health companion</span>
+    <h1>Quick health guidance, <span>right when you need it.</span></h1>
+    <p>Sehat Sathi helps you understand common symptoms, check your BMI, find first-aid steps, browse practical health tips, and keep track of your medicines — all in one simple place.</p>
+    <div class="hero-actions">
+      <a href="#checker" class="btn btn-primary">Check symptoms</a>
+      <a href="#tips" class="btn btn-ghost">Browse health tips</a>
+    </div>
+  </div>
+  <div class="hero-graphic">
+    <svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+      <rect x="20" y="40" width="260" height="140" rx="16" fill="#fff" stroke="#1F7A5C" stroke-width="2"/>
+      <polyline class="pulse-line" points="30,120 80,120 100,70 130,160 160,90 190,120 270,120" fill="none" stroke="#F2885B" stroke-width="3"/>
+      <circle cx="150" cy="40" r="22" fill="#8FD9C4"/>
+      <path d="M150 28 V52 M138 40 H162" stroke="#1F7A5C" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SYMPTOM CHECKER -->
+<section class="module" id="checker">
+  <div class="module-head"><span class="tag">01</span><h2>Symptom Checker</h2></div>
+  <p class="module-sub">Select the symptoms you're experiencing to get general guidance. This is not a diagnosis — always consult a doctor for medical concerns.</p>
+
+  <div class="symptom-grid" id="symptomGrid"></div>
+  <div class="checker-result" id="checkerResult">
+    <p class="checker-empty">Select one or more symptoms above to see guidance.</p>
+  </div>
+</section>
+
+<!-- BMI CALCULATOR -->
+<section class="module" id="bmi">
+  <div class="module-head"><span class="tag">02</span><h2>BMI Calculator</h2></div>
+  <p class="module-sub">Enter your height and weight to calculate your Body Mass Index and see what range it falls in.</p>
+
+  <div class="bmi-box">
+    <div class="bmi-row">
+      <div class="bmi-field">
+        <label for="bmiHeight">Height (cm)</label>
+        <input type="number" id="bmiHeight" placeholder="e.g. 170" min="50" max="250">
+      </div>
+      <div class="bmi-field">
+        <label for="bmiWeight">Weight (kg)</label>
+        <input type="number" id="bmiWeight" placeholder="e.g. 65" min="10" max="300">
+      </div>
+    </div>
+    <button class="btn btn-primary" id="bmiCalc">Calculate BMI</button>
+    <div class="bmi-result" id="bmiResult">
+      <div class="bmi-value" id="bmiValue">--</div>
+      <div class="bmi-cat" id="bmiCat">--</div>
+      <div class="bmi-tip" id="bmiTip">--</div>
+    </div>
+  </div>
+</section>
+
+<!-- FIRST AID -->
+<section class="module" id="firstaid">
+  <div class="module-head"><span class="tag">03</span><h2>First Aid Guide</h2></div>
+  <p class="module-sub">Quick steps for common emergencies. For serious injuries, always call emergency services.</p>
+
+  <div class="accordion" id="firstAidAccordion"></div>
+</section>
+
+<!-- HEALTH TIPS -->
+<section class="module" id="tips">
+  <div class="module-head"><span class="tag">04</span><h2>Health Tips Library</h2></div>
+  <p class="module-sub">Practical, everyday tips organized by category.</p>
+
+  <div class="tips-tabs" id="tipsTabs"></div>
+  <div class="tips-grid" id="tipsGrid"></div>
+</section>
+
+<!-- MEDICINE REMINDER -->
+<section class="module" id="reminders">
+  <div class="module-head"><span class="tag">05</span><h2>Medicine Reminder</h2></div>
+  <p class="module-sub">Add your medicines and times — reminders are kept for this session.</p>
+
+  <div class="reminder-box">
+    <div class="reminder-form">
+      <input type="text" id="medName" placeholder="Medicine name (e.g. Paracetamol)">
+      <input type="time" id="medTime">
+      <button class="btn btn-primary" id="medAdd">Add Reminder</button>
+    </div>
+    <div class="reminder-list" id="reminderList">
+      <p class="reminder-empty">No reminders added yet.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Sehat Sathi</span> — general guidance only, not a substitute for professional medical advice.
+</footer>
+
+<script>
+/* ============ SYMPTOM CHECKER ============ */
+const SYMPTOMS = ["Fever","Cough","Headache","Sore Throat","Body Ache","Nausea","Diarrhea","Rash","Chest Pain","Shortness of Breath","Dizziness","Fatigue"];
+
+const RULES = [
+  {match:["Chest Pain"], level:"emergency", title:"Chest Pain", advice:"Chest pain can indicate a serious condition. Seek emergency medical care immediately, especially if accompanied by sweating, pain spreading to the arm/jaw, or shortness of breath."},
+  {match:["Shortness of Breath"], level:"emergency", title:"Shortness of Breath", advice:"Difficulty breathing needs urgent medical attention. Contact emergency services or get to a hospital right away."},
+  {match:["Fever","Body Ache","Headache"], level:"doctor", title:"Fever with Body Ache & Headache", advice:"This combination can suggest flu or infection. Rest, stay hydrated, and monitor your temperature. See a doctor if fever exceeds 102°F (39°C), lasts more than 2-3 days, or worsens."},
+  {match:["Fever","Cough"], level:"doctor", title:"Fever with Cough", advice:"Could indicate a respiratory infection. Rest, drink warm fluids, and monitor symptoms. Consult a doctor if breathing becomes difficult or fever is high/persistent."},
+  {match:["Diarrhea","Nausea"], level:"doctor", title:"Diarrhea & Nausea", advice:"Likely a stomach infection or food-related issue. Stay hydrated with ORS/fluids, eat light food. See a doctor if symptoms persist beyond 2 days or you notice dehydration (dizziness, dark urine)."},
+  {match:["Rash"], level:"doctor", title:"Skin Rash", advice:"Rashes can have many causes (allergy, infection, heat). Avoid scratching, keep the area clean and dry. See a doctor if it spreads quickly, blisters, or comes with fever."},
+  {match:["Headache"], level:"self", title:"Headache", advice:"Common headaches often improve with rest, hydration, and reducing screen time. If headaches are severe, sudden, or recurring frequently, consult a doctor."},
+  {match:["Sore Throat"], level:"self", title:"Sore Throat", advice:"Try warm salt-water gargles, warm fluids, and rest your voice. See a doctor if it lasts more than a week or you have trouble swallowing/breathing."},
+  {match:["Fatigue"], level:"self", title:"Fatigue", advice:"General tiredness often relates to sleep, hydration, or stress. Ensure 7-8 hours of sleep and balanced meals. Persistent fatigue lasting weeks should be checked by a doctor."},
+  {match:["Dizziness"], level:"self", title:"Dizziness", advice:"Could be due to dehydration, low blood sugar, or standing up too quickly. Sit down, drink water, and rest. If recurring or with chest pain/vision changes, see a doctor."},
+  {match:["Fever"], level:"self", title:"Fever", advice:"Rest, drink plenty of fluids, and monitor temperature. Use fever-reducing medication if needed. See a doctor if fever is above 102°F (39°C) or lasts more than 3 days."},
+  {match:["Cough"], level:"self", title:"Cough", advice:"Warm fluids, honey, and rest can help. See a doctor if cough persists beyond 2 weeks, produces blood, or comes with chest pain."},
+  {match:["Body Ache"], level:"self", title:"Body Ache", advice:"Often linked to fatigue, minor infections, or overexertion. Rest, gentle stretching, and hydration usually help. See a doctor if pain is severe or localized with swelling."},
+  {match:["Nausea"], level:"self", title:"Nausea", advice:"Sip water or ginger tea, eat small light meals. See a doctor if nausea is persistent, severe, or with abdominal pain."},
+  {match:["Diarrhea"], level:"self", title:"Diarrhea", advice:"Stay hydrated with ORS, eat bland foods (rice, banana, toast). See a doctor if it lasts more than 2 days or you see blood."}
+];
+
+const symptomGrid = document.getElementById('symptomGrid');
+const selected = new Set();
+
+SYMPTOMS.forEach(sym => {
+  const chip = document.createElement('button');
+  chip.className = 'symptom-chip';
+  chip.textContent = sym;
+  chip.addEventListener('click', () => {
+    if(selected.has(sym)){ selected.delete(sym); chip.classList.remove('selected'); }
+    else { selected.add(sym); chip.classList.add('selected'); }
+    renderChecker();
+  });
+  symptomGrid.appendChild(chip);
+});
+
+const levelMeta = {
+  self: {label:"Self-care", cls:"care-self"},
+  doctor: {label:"See a doctor", cls:"care-doctor"},
+  emergency: {label:"Emergency — seek help now", cls:"care-emergency"}
+};
+
+function renderChecker(){
+  const box = document.getElementById('checkerResult');
+  if(selected.size === 0){
+    box.innerHTML = '<p class="checker-empty">Select one or more symptoms above to see guidance.</p>';
+    return;
+  }
+  const selArr = [...selected];
+  let matches = RULES.filter(r => r.match.every(m => selArr.includes(m)));
+  matches = matches.filter((r, idx) => {
+    return !matches.some((other, j) => j !== idx && other.match.length > r.match.length && r.match.every(m => other.match.includes(m)) && matches.includes(other));
+  });
+  const order = {emergency:0, doctor:1, self:2};
+  matches.sort((a,b) => order[a.level] - order[b.level]);
+
+  if(matches.length === 0){
+    box.innerHTML = '<p class="checker-empty">No specific guidance found for this combination. If symptoms persist or worsen, consult a doctor.</p>';
+    return;
+  }
+  box.innerHTML = matches.map(m => `
+    <div style="margin-bottom:14px;">
+      <span class="care-level ${levelMeta[m.level].cls}">${levelMeta[m.level].label}</span>
+      <h3>${m.title}</h3>
+      <p>${m.advice}</p>
+    </div>
+  `).join('') + '<div class="disclaimer">This tool gives general guidance only and is not a medical diagnosis. When in doubt, consult a healthcare professional.</div>';
+}
+
+/* ============ BMI CALCULATOR ============ */
+document.getElementById('bmiCalc').addEventListener('click', () => {
+  const h = parseFloat(document.getElementById('bmiHeight').value);
+  const w = parseFloat(document.getElementById('bmiWeight').value);
+  const resultBox = document.getElementById('bmiResult');
+  if(!h || !w || h <= 0 || w <= 0){
+    resultBox.classList.add('show');
+    document.getElementById('bmiValue').textContent = '--';
+    document.getElementById('bmiCat').textContent = 'Please enter valid height and weight.';
+    document.getElementById('bmiCat').className = 'bmi-cat';
+    document.getElementById('bmiTip').textContent = '';
+    return;
+  }
+  const hm = h / 100;
+  const bmi = w / (hm * hm);
+  const bmiRounded = bmi.toFixed(1);
+  let cat, cls, tip;
+  if(bmi < 18.5){ cat = 'Underweight'; cls = 'cat-under'; tip = 'Consider a balanced diet with adequate calories and protein. Consult a doctor or nutritionist for personalized advice.'; }
+  else if(bmi < 25){ cat = 'Normal weight'; cls = 'cat-normal'; tip = "You're in a healthy range. Maintain it with balanced meals and regular activity."; }
+  else if(bmi < 30){ cat = 'Overweight'; cls = 'cat-over'; tip = 'Consider regular exercise and a balanced diet. Small consistent changes help over time.'; }
+  else { cat = 'Obese'; cls = 'cat-obese'; tip = 'Consider consulting a doctor or dietitian for a structured plan to reach a healthier weight range.'; }
+
+  resultBox.classList.add('show');
+  document.getElementById('bmiValue').textContent = bmiRounded;
+  document.getElementById('bmiCat').textContent = cat;
+  document.getElementById('bmiCat').className = 'bmi-cat ' + cls;
+  document.getElementById('bmiTip').textContent = tip;
+});
+
+/* ============ FIRST AID ============ */
+const FIRST_AID = [
+  {t:"Cuts & Minor Bleeding", c:`<p>Steps:</p><ul>
+    <li>Wash your hands before treating the wound</li>
+    <li>Rinse the cut gently with clean water</li>
+    <li>Apply gentle pressure with a clean cloth to stop bleeding</li>
+    <li>Apply an antiseptic and cover with a sterile bandage</li>
+  </ul><div class="warn">Seek medical help if bleeding doesn't stop after 10 minutes or the cut is deep/wide.</div>`},
+  {t:"Burns (Minor)", c:`<p>Steps:</p><ul>
+    <li>Cool the burn under running water for 10-15 minutes</li>
+    <li>Do not apply ice, butter, or toothpaste</li>
+    <li>Cover loosely with a clean, non-stick cloth</li>
+    <li>Take a pain reliever if needed</li>
+  </ul><div class="warn">Seek medical help for large burns, burns on face/hands/genitals, or if skin blisters severely.</div>`},
+  {t:"Choking", c:`<p>For a conscious adult:</p><ul>
+    <li>Encourage them to cough forcefully</li>
+    <li>If unable to cough/speak, give 5 back blows between shoulder blades</li>
+    <li>Follow with 5 abdominal thrusts (Heimlich maneuver)</li>
+    <li>Repeat until object is dislodged or help arrives</li>
+  </ul><div class="warn">Call emergency services immediately if the person becomes unconscious.</div>`},
+  {t:"Fainting", c:`<p>Steps:</p><ul>
+    <li>Lay the person down and elevate their legs slightly</li>
+    <li>Loosen tight clothing and ensure fresh air</li>
+    <li>Check breathing; if not breathing normally, call for help</li>
+    <li>Once conscious, give water and let them rest</li>
+  </ul><div class="warn">Seek medical attention if fainting is recurrent or follows a head injury.</div>`},
+  {t:"Sprains & Strains", c:`<p>Use the R.I.C.E. method:</p><ul>
+    <li><b>Rest</b> the injured area</li>
+    <li><b>Ice</b> for 15-20 minutes every few hours (first 48 hours)</li>
+    <li><b>Compression</b> with an elastic bandage</li>
+    <li><b>Elevation</b> of the injured limb above heart level</li>
+  </ul><div class="warn">See a doctor if there's severe pain, swelling, or inability to bear weight/move the joint.</div>`},
+  {t:"Nosebleeds", c:`<p>Steps:</p><ul>
+    <li>Sit upright and lean slightly forward</li>
+    <li>Pinch the soft part of the nose for 10-15 minutes</li>
+    <li>Breathe through the mouth</li>
+    <li>Avoid tilting the head back</li>
+  </ul><div class="warn">Seek medical help if bleeding continues beyond 20-30 minutes or is heavy.</div>`}
+];
+
+const faAcc = document.getElementById('firstAidAccordion');
+FIRST_AID.forEach(item => {
+  const wrap = document.createElement('div');
+  wrap.className = 'acc-item';
+  wrap.innerHTML = `
+    <button class="acc-head" aria-expanded="false">
+      <span>${item.t}</span><span class="arrow">+</span>
+    </button>
+    <div class="acc-body">${item.c}</div>
+  `;
+  const head = wrap.querySelector('.acc-head');
+  const body = wrap.querySelector('.acc-body');
+  head.addEventListener('click', () => {
+    const isOpen = wrap.classList.contains('open');
+    if(isOpen){
+      wrap.classList.remove('open');
+      body.style.maxHeight = null;
+      head.setAttribute('aria-expanded','false');
+    } else {
+      wrap.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+      head.setAttribute('aria-expanded','true');
+    }
+  });
+  faAcc.appendChild(wrap);
+});
+
+/* ============ HEALTH TIPS ============ */
+const TIPS = {
+  "Nutrition": [
+    {icon:"🥗", h:"Eat a Rainbow", p:"Include fruits and vegetables of different colors daily for a wider range of vitamins and antioxidants."},
+    {icon:"💧", h:"Stay Hydrated", p:"Aim for 8-10 glasses of water a day. Thirst is often mistaken for hunger."},
+    {icon:"🍽️", h:"Mindful Portions", p:"Use smaller plates and eat slowly — it helps with digestion and portion control."},
+    {icon:"🌾", h:"Choose Whole Grains", p:"Swap refined grains for whole wheat, oats, or brown rice for better fiber intake."}
+  ],
+  "Exercise": [
+    {icon:"🚶", h:"Walk Daily", p:"Even a 20-30 minute walk improves cardiovascular health and mood."},
+    {icon:"🧘", h:"Stretch Often", p:"Stretching for 5-10 minutes daily improves flexibility and reduces stiffness."},
+    {icon:"🏋️", h:"Strength Matters", p:"Include light strength training 2-3 times a week for muscle and bone health."},
+    {icon:"🛗", h:"Take the Stairs", p:"Small choices like stairs over elevators add up to better fitness over time."}
+  ],
+  "Sleep": [
+    {icon:"🛏️", h:"Consistent Schedule", p:"Sleep and wake at the same time daily, even on weekends, to regulate your body clock."},
+    {icon:"📵", h:"Limit Screens Before Bed", p:"Avoid phones/laptops 30-60 minutes before sleep — blue light can delay sleep onset."},
+    {icon:"☕", h:"Watch Caffeine Timing", p:"Avoid caffeine after early afternoon, as it can stay in your system for hours."},
+    {icon:"🌙", h:"Aim for 7-8 Hours", p:"Most adults need 7-8 hours of sleep for proper recovery and focus."}
+  ],
+  "Mental Health": [
+    {icon:"📝", h:"Journal Your Thoughts", p:"Writing down thoughts and worries can help process emotions and reduce stress."},
+    {icon:"🌳", h:"Spend Time Outdoors", p:"Even 15 minutes outside in natural light can improve mood and energy."},
+    {icon:"🗣️", h:"Talk About It", p:"Sharing how you feel with someone you trust can ease emotional burden."},
+    {icon:"🧘‍♂️", h:"Practice Deep Breathing", p:"A few minutes of slow, deep breathing can reduce anxiety in stressful moments."}
+  ],
+  "Hygiene": [
+    {icon:"🧼", h:"Wash Hands Regularly", p:"Wash hands with soap for 20 seconds, especially before meals and after using the washroom."},
+    {icon:"🦷", h:"Brush Twice Daily", p:"Brushing morning and night helps prevent cavities and gum disease."},
+    {icon:"😴", h:"Clean Bedding Weekly", p:"Washing sheets and pillowcases weekly reduces allergens and bacteria."},
+    {icon:"👕", h:"Wear Clean Clothes", p:"Fresh clothes, especially after sweating, help prevent skin infections and odor."}
+  ]
+};
+
+const tipCategories = Object.keys(TIPS);
+let currentTipCat = tipCategories[0];
+const tipsTabs = document.getElementById('tipsTabs');
+tipCategories.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.className = 'tip-tab' + (cat === currentTipCat ? ' active' : '');
+  btn.textContent = cat;
+  btn.addEventListener('click', () => {
+    currentTipCat = cat;
+    document.querySelectorAll('.tip-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTips();
+  });
+  tipsTabs.appendChild(btn);
+});
+
+function renderTips(){
+  const grid = document.getElementById('tipsGrid');
+  grid.innerHTML = '';
+  TIPS[currentTipCat].forEach(tip => {
+    const card = document.createElement('div');
+    card.className = 'tip-card';
+    card.innerHTML = `
+      <div class="tip-icon">${tip.icon}</div>
+      <h4>${tip.h}</h4>
+      <p>${tip.p}</p>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderTips();
+
+/* ============ MEDICINE REMINDER ============ */
+const reminders = [];
+const reminderList = document.getElementById('reminderList');
+
+function renderReminders(){
+  if(reminders.length === 0){
+    reminderList.innerHTML = '<p class="reminder-empty">No reminders added yet.</p>';
+    return;
+  }
+  reminderList.innerHTML = '';
+  reminders.forEach((r, i) => {
+    const item = document.createElement('div');
+    item.className = 'reminder-item';
+    item.innerHTML = `
+      <div class="r-info"><strong>${r.name}</strong><span>${r.time}</span></div>
+      <button data-i="${i}">Remove</button>
+    `;
+    item.querySelector('button').addEventListener('click', () => {
+      reminders.splice(i, 1);
+      renderReminders();
+    });
+    reminderList.appendChild(item);
+  });
+}
+
+document.getElementById('medAdd').addEventListener('click', () => {
+  const nameInput = document.getElementById('medName');
+  const timeInput = document.getElementById('medTime');
+  const name = nameInput.value.trim();
+  const time = timeInput.value;
+  if(!name || !time) return;
+  reminders.push({name, time});
+  reminders.sort((a,b) => a.time.localeCompare(b.time));
+  nameInput.value = '';
+  timeInput.value = '';
+  renderReminders();
+});
+</script>
+
+<!-- Chatbot Widget -->
+<script src='https://www.noupe.com/embed/019eca8865ed72939c344aab8118f06d63e2.js'></script>
+</body>
+</html>
